@@ -14,15 +14,23 @@ def controle_de_salaire(salary): # fonction pour controler le salaire
 
 def add_employee(employee): # fonction pour ajouter un employer
     global entreprise
-    ex=existe(employee["employee_id"])
-    salaire=controle_de_salaire(employee["salary"])
+    employee_id=input("choisir l'id de l'employee : ")
+    full_name=input("choisir le nom de l'employee :")
+    department=input("choisir departement de l'employee :")
+    position=input("choisir la position de l'employee :")
+    salary=input("choisir le salaire de l'employee : ")
+    employee ={"employee_id":employee_id,"full_name":full_name,
+                "department":department,"position":position,"salary":salary
+                }
+    ex=existe(employee_id)
+    salaire=controle_de_salaire(salary)
     if ex==-1 :
         print("Impossible d'ajouter cet employer . il existe dans la liste")
-    elif salaire ==True :
+    elif salaire==True :
         entreprise.append(employee)
-        print("l'employer est ajoute")
-    else :
-        print("Impossible d'ajouter cet employer .  la valeur de salaire est negative")
+        print("l'employee est ajoute")
+    else:
+        print("impossible d'ajouter cet employee ")
 
 def delete_employee(employee_id): # fonction pour suprimer un employer 
     global entreprise
@@ -44,16 +52,12 @@ def update_salary(employee_id, new_salary): # fonction pour modifier le salaire 
     if len(entreprise)==0 :
         print("impossible de supprimer quelqu'un . la liste est vide")
     elif ex==1 :
-            print("impossible de modifier quelque chose dans la liste . l'employer a recherche n'est existe pas dans la liste")
+            print("impossible de modifier quelque chose dans la liste . l'employee a recherche n'est existe pas dans la liste")
     else:
-        for i in range(len(entreprise)):
-            c=0
+        for i in range(len(entreprise)) :
             if entreprise[i]["employee_id"] == employee_id:
                 if entreprise[i]["salary"] >=0 and new_salary>=0:
-                    c+=new_salary
-                    c=entreprise[i]["salary"]
-                    print("le salaire d'employer est modifier")
+                    entreprise[i]["salary"]=new_salary
+                    print("le salaire d'employee est modifier")
                 else:
-                    print("impossible de modifier le salaire de l'employer")
-            else:
-                print("impossible de modifier le salaire de l'employer")
+                    print("impossible de modifiee le salaire de l'employer")
