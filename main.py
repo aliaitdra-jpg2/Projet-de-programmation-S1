@@ -3,7 +3,7 @@ from Management import*
 from data import*
 from display import*
 
-def display_menu():
+def display_menu():  # Fonction pour afficher le menu des choix possibles 
     print("==========  Employee Management System  ==========")
     print("\t 1. Ajouter un employé ")
     print("\t 2. Supprimer un employé ")
@@ -16,7 +16,7 @@ def display_menu():
     print("==================================================")
     return input("Saisir votre choix (0-7): ")
 
-def main():
+def main():   #Fonction qui permet à l'utilisateur de choisir un choix et voir le résultat de leur choix
     charger_entreprise()
     while True:
         choix = display_menu()
@@ -47,4 +47,4 @@ def main():
             case _:
                 print("Votre choix pas existe, les choix disponibles: (0-7) ")
 
-main()
+main()     #appeler la fonction main
