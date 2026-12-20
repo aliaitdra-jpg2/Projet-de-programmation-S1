@@ -1,0 +1,50 @@
+
+from Management import*
+from data import*
+from display import*
+
+def display_menu():
+    print("==========  Employee Management System  ==========")
+    print("1. Ajouter un employé ")
+    print("2. Supprimer un employé ")
+    print("3. Rechercher un employé  ")
+    print("4. Afficher le salaire le plus élevé  ")
+    print("5. Afficher tous les employés  ")
+    print("6. Modifier un salaire  ")
+    print("7. Afficher le département le plus représenté ")
+    print("0. Quitter")
+    print("==================================================")
+    return input("Saisir votre choix (0-7): ")
+
+def main():
+    charger_entreprise()
+    while True:
+        choix = display_menu()
+        match choix:
+            case "1":
+                employee = ""
+                add_employee(employee)
+            case "2":
+                employee_id = input("Taper l'employée_ID :")
+                delete_employee(employee_id)
+            case "3":
+                employee_id = input("Taper l'employée_ID :") 
+                print(search_employee(employee_id))
+            case "4":
+                print(display_highest_paid())
+            case "5":
+                display_employees ()
+            case "6":
+                employee_id = input("Taper l'employée_ID : ")
+                new_salary = input("Taper le nouveau salaire = ")
+                update_salary(employee_id, new_salary)
+            case "7":
+                display_top_department()
+            case "0":
+                print("Quitter le programme")
+                save_entreprise_data()
+                break
+            case _:
+                print("Votre choix pas existe, les choix disponibles: (0-7) ")
+
+main()
