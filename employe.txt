@@ -1,3 +1,3 @@
-JH739838,Hamza,RH,directeur,50000 
-SE722228,Ali,logistique,directeur,50000 
-NH689085,Hossam,bureau,directeur,50000 
+DE234567,Ali,Logistique,directeur,400000.0
+DF245900,Houssam,bureau,directeur,400000.0
+HJ467121,Hamza,RH,directeur,400000.0
