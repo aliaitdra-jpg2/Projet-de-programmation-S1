@@ -5,14 +5,14 @@ from display import*
 
 def display_menu():
     print("==========  Employee Management System  ==========")
-    print("1. Ajouter un employé ")
-    print("2. Supprimer un employé ")
-    print("3. Rechercher un employé  ")
-    print("4. Afficher le salaire le plus élevé  ")
-    print("5. Afficher tous les employés  ")
-    print("6. Modifier un salaire  ")
-    print("7. Afficher le département le plus représenté ")
-    print("0. Quitter")
+    print("\t 1. Ajouter un employé ")
+    print("\t 2. Supprimer un employé ")
+    print("\t 3. Rechercher un employé  ")
+    print("\t 4. Afficher le salaire le plus élevé  ")
+    print("\t 5. Afficher tous les employés  ")
+    print("\t 6. Modifier un salaire  ")
+    print("\t 7. Afficher le département le plus représenté ")
+    print("\t 0. Quitter")
     print("==================================================")
     return input("Saisir votre choix (0-7): ")
 
@@ -36,7 +36,7 @@ def main():
                 display_employees ()
             case "6":
                 employee_id = input("Taper l'employée_ID : ")
-                new_salary = input("Taper le nouveau salaire = ")
+                new_salary = float(input("Taper le nouveau salaire = "))
                 update_salary(employee_id, new_salary)
             case "7":
                 display_top_department()
