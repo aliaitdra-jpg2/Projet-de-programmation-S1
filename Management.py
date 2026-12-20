@@ -14,11 +14,11 @@ def controle_de_salaire(salary): # fonction pour controler le salaire
 
 def controle_id(employee_id): # fonction pour controler l'id de l'employee
     global entrprise 
-    if len(employee_id)>=2 and employee_id[:2].isalpha() and employee_id[:2].isupper():
+    if len(employee_id)==8 and employee_id[:2].isalpha() and employee_id[:2].isupper():
         return 'vrai'
     return 'faux'
 
-def add_employee(employee): # fonction pour ajouter un employer
+def add_employee(employee): # fonction pour ajouter un employee
     global entreprise
     employee_id=input("choisir l'id de l'employee : ")
     full_name=input("choisir le nom de l'employee :")
@@ -42,7 +42,7 @@ def add_employee(employee): # fonction pour ajouter un employer
         print("impossible d'ajouter cet employee . tu choisi une valeur de salaire negative")
 
         
-def delete_employee(employee_id): # fonction pour suprimer un employer 
+def delete_employee(employee_id): # fonction pour suprimer un employee 
     global entreprise
     if len(entreprise)>0 :
         id=controle_id(employee_id)
@@ -59,7 +59,7 @@ def delete_employee(employee_id): # fonction pour suprimer un employer
     elif len(entreprise)==0 :
         print("impossible de supprimer quelqu'un . la liste est vide")
 
-def update_salary(employee_id, new_salary): # fonction pour modifier le salaire de l'employer
+def update_salary(employee_id, new_salary): # fonction pour modifier le salaire de l'employee
     global entreprise
     if len(entreprise)==0 :
         print("impossible de supprimer quelqu'un . la liste est vide")
