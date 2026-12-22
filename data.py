@@ -1,8 +1,10 @@
+entreprise=[]
+
 import os
 
 entreprise=[]
 
-def charger_entreprise():
+def charger_entreprise():  #fonction pour charger la liste "entreprise" par le contenu de fichier "employe.txt"
      global entreprise
      if not os.path.exists("employe.txt"):
          print("le fichier \"employe.txt\" pas existe. ")
@@ -19,9 +21,9 @@ def charger_entreprise():
                  }
              entreprise.append(employee)
 
-def save_entreprise_data():
+def save_entreprise_data():  #fonction pour sauvegarder les changements sur la liste "entreprise" dans la fichier "employe.txt"
     global entreprise
     with open("employe.txt", "w") as f:
         for employee in entreprise:
-            line = f"{employee["employee_id"]},{employee["full_name"]},{employee["departement"]},{employee["position"]},{employee["salary"]}\n"
+            line = f"{employee["employee_id"]},{employee["full_name"]},{employee["department"]},{employee["position"]},{employee["salary"]}\n"
             f.write(line)             
