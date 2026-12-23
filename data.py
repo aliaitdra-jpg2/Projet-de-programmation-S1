@@ -1,5 +1,3 @@
-entreprise=[]
-
 import os
 
 entreprise=[]
