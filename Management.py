@@ -24,7 +24,7 @@ def controle_id(employee_id): # fonction pour controler l'id de l'employee
 
 def add_employee(employee): # fonction pour ajouter un employee
     global entreprise
-    employee_id=input("choisir l'id de l'employee : ")
+    employee_id=input("choisir l'id de l'employee , il faut respecter la forme de l'id . exemple (HG345667): ")
     full_name=input("choisir le nom de l'employee :")
     department=input("choisir departement de l'employee :")
     position=input("choisir la position de l'employee :")
