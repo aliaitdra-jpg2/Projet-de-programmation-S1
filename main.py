@@ -48,3 +48,5 @@ def main():   #Fonction qui permet à l'utilisateur de choisir un choix et voir 
                 print("Votre choix pas existe, les choix disponibles: (0-7) ")
 
 main()     #appeler la fonction main
+search_employee('DF245900')
+display_top_department()

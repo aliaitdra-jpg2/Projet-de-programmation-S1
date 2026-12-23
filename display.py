@@ -1,23 +1,21 @@
 from data import*
 def search_employee(employee_id):
     for employee in entreprise:
-        if employee['employee_id']==employee_id:
-            return employee
+        if employee['employee_id']==employee_id :
+         return employee
     else :
-        print("n'est pas existe")
+          print("n'est pas existe")
 def display_highest_paid():
-    c=[]
-    for employee in entreprise:
-        c.append(employee['salary'])
-    max=0
-    for i in c :
-        if c[i]>c[i+1]:
-         max=c[i]
     
-    for v in c :
-        if c[i]==max and c[i]==employee['salary']:
-            print(f"employee{employee['employee_id ']}\n,le nom:{employee['full name']}\n,departement :{employee['position']}\n,le post:{employee['position']}\n, le salaire:{employee['salary']}\n")
-
+    max=entreprise[0]['salary']
+    for employee in entreprise :
+        if employee['salary']>max:
+         max==employee['salary']
+    
+    for employee in entreprise:
+        if employee['salary']==max:
+             
+           return employee
         
 
     
@@ -38,11 +36,9 @@ def display_top_department():
        if  c.count(j)>s :
           s=c.count(j)
           top_dept=j
-    for i in c :
+    for i in set(c) :
         if c.count(i)==s :
-          print(f"le grand departement est {j} par {s} employé ")
+         print(f"le grand departement est {i} par {s} employé ")
  
  
  
-display_highest_paid()
-display_employees ()
