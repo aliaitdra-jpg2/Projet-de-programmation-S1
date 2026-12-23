@@ -75,60 +75,74 @@ def update_salary(employee_id, new_salary): # fonction pour modifier le salaire 
         elif ex==1 :
             print("impossible de modifier quelque chose dans la liste . l'employee a recherche n'est existe pas dans la liste")
         else:
+            m=False
             for i in range(len(entreprise)) :
                 if entreprise[i]["employee_id"] == employee_id:
-                    
+                    m=True
                     salaire=controle_de_salaire(entreprise[i]["salary"])
                     if salaire==False:
                         print(f"impossible de modifiee le salaire de l'employer . {entreprise[i]["salary"]} est negative ")
                     elif new_salary>=0 :
-                            print("===================================================")
-                            print("\t Taper 1 pour ajouter le nouveau salaire a l'ancien salaire.")
-                            print("\t Taper 2 pour soustraire le nouveau salaire de l'ancien salaire.")
-                            print("\t Taper 3 pour remplacer l'ancien salaire par le nouveau salaire.")
-                            print("===================================================")
-                            value=input("Taper une valeur de 1 jusqu'a 3 , (1-3) :")
                             while True :
+                                # Menu de modification
+                                print("===================================================")
+                                print("\t Taper 1 pour ajouter le nouveau salaire a l'ancien salaire.")
+                                print("\t Taper 2 pour soustraire le nouveau salaire de l'ancien salaire.")
+                                print("\t Taper 3 pour remplacer l'ancien salaire par le nouveau salaire.")
+                                print("===================================================")
+                                value=input("Taper une valeur de 1 jusqu'a 3 , (1-3) :")
                                 match value :
                                     case "1" :
                                         entreprise[i]["salary"]+=new_salary
                                         print("le salaire est modifie ")
-                                        break
+                                        return
+            
                                     case "2":
                                         entreprise[i]["salary"]-=new_salary
                                         print("le salaire est modifie ")
-                                        break
+                                        return
                                     case "3":
                                         entreprise[i]["salary"]=new_salary
                                         print("le salaire est modifie ")
-                                        break
+                                        return
                                     case _:
                                         print("Votre choix n'existe pas , les choix disponibles: (1-3) ")
+                                        
                     else:
-                        print("===================================================")
-                        print(f"\t Taper 1 pour ajouter l'oppose de nouveau salaire ({-new_salary}) a l'ancien salaire.")
-                        print("\t Taper 2 pour soustraire le nouveau salaire de l'ancien salaire.")
-                        print(f"\t Taper 3 pour remplacer l'ancien salaire par l'oppose de nouveau salaire ({-new_salary}).")
-                        print("===================================================") 
-                        value=input("Taper une valeur de 1 jusqu'a 3 , (1-3) :")
-                        while True :
-                            match value :
-                                case "1" :
-                                    entreprise[i]["salary"]+=-new_salary
-                                    print("le salaire est modifie ")
-                                    break
-                                case "2":
-                                    if entreprise[i]["salary"] < -new_salary:
-                                        print(f"ERREUR !! . {entreprise[i]["salary"]} est inferieur a {-new_salary} , impossible de modifier le salaire d'employee ,")
-                                    else:
-                                        entreprise[i]["salary"]+= -new_salary
+                        print(" ATTENTION !!!!  .la valeur de nouveau salaire est negative")
+                        # Menu de modification
+                        print("\t Taper 1 pour taper une nouvelle valeur de le nouveau salaire ")
+                        print("\t Taper 2 pour travailler avec l'oppose de la valeur de la nouvelle salaire entree")
+                        choix=int(input("choisir votre choix (1-2): "))
+                        if choix==1:
+                            continue
+                        else:
+                            while True :
+                                # Menu de modification
+                                print("===================================================")
+                                print(f"\t Taper 1 pour ajouter l'oppose de nouveau salaire ({-new_salary}) a l'ancien salaire.")
+                                print("\t Taper 2 pour soustraire le nouveau salaire de l'ancien salaire.")
+                                print(f"\t Taper 3 pour remplacer l'ancien salaire par l'oppose de nouveau salaire ({-new_salary}).")
+                                print("===================================================") 
+                                v=input("Taper une valeur de 1 jusqu'a 3 , (1-3) :")
+                                match v :
+                                    case "1" :
+                                        entreprise[i]["salary"]+=-new_salary
                                         print("le salaire est modifie ")
-                                        break
-                                case "3":
-                                    entreprise[i]["salary"]= -new_salary
-                                    print("le salaire est modifie ")
-                                    break
-                                case _:
-                                   print("Votre choix n'existe pas , les choix disponibles: (1-3) ")
-                else:
-                    print("impossible de modifiee le salaire de l'employer")
+                                        return
+                                    case "2":
+                                        if entreprise[i]["salary"] < -new_salary:
+                                            print(f"ERREUR !! . {entreprise[i]["salary"]} est inferieur a {-new_salary} , impossible de modifier le salaire d'employee ,")
+                                        else:
+                                            entreprise[i]["salary"]+= new_salary
+                                            print("le salaire est modifie ")
+                                            return
+                                    case "3":
+                                        entreprise[i]["salary"]= -new_salary
+                                        print("le salaire est modifie ")
+                                        return
+                                    case _:
+                                        print("Votre choix n'existe pas , les choix disponibles: (1-3) ")        
+
+            if m==False:
+                print("Impossible de modifier le salaire de l'employee")
